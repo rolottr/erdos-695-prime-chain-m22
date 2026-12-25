@@ -1,6 +1,6 @@
 # Erdős Problem #695 — Exact Proof of $M_{22} = 866{,}284{,}735{,}109{,}723$
 
-A dual-verified exact computational partial result for [Erdős Problem #695](https://www.erdosproblems.com/695) (OEIS [A096547](https://oeis.org/A096547)). The asymptotic questions ($\lim p_k^{1/k} = \infty$ and $\liminf p_k^{1/k} < \infty$) remain open.
+A dual-verified exact computational partial result for [Erdős Problem #695](https://www.erdosproblems.com/695) (related to OEIS [A082449](https://oeis.org/A082449)). The asymptotic questions ($\lim p_k^{1/k} = \infty$ and $\liminf p_k^{1/k} < \infty$) remain open.
 
 ## Result
 
@@ -10,7 +10,7 @@ We prove by two completely independent exact threshold-crossing Pratt-tree compu
 
 $$M_{22} = 866{,}284{,}735{,}109{,}723$$
 
-and that $866{,}284{,}735{,}109{,}723$ is the **unique** prime of height $\ge 22$ up to $866{,}284{,}735{,}109{,}723$. This extends the previous verified exact table ($M_h$ for $h \le 21$, $M_{21} = 64{,}750{,}853{,}277{,}599$, by `backlands420`, submission `rgj598`) by a factor of **13.4×**, and establishes that David Balsa's upper-bound witness (`waifuq`) at length 22 is exact.
+and that $866{,}284{,}735{,}109{,}723$ is the **unique** prime of height $\ge 22$ up to $866{,}284{,}735{,}109{,}723$. The value $866{,}284{,}735{,}109{,}723$ was already listed at index $21$ of the related sequence OEIS [A082449](https://oeis.org/A082449) (which always steps via the **largest** prime factor of $p - 1$; term $a(21)$ added by Nicolas Kudeba on 18 October 2026) and given as an upper-bound witness by David Balsa (EPAD `waifuq`). Our contribution is proving exact **minimality among all prime chains** (where any prime factor of $p_{i+1} - 1$ may be used, not only the largest prime factor), extending the previous verified exact table ($M_h$ for $h \le 21$, $M_{21} = 64{,}750{,}853{,}277{,}599$, by `backlands420`, submission `rgj598`) by a factor of **13.4×** and establishing that $M_{22} = 866{,}284{,}735{,}109{,}723$ is exact and unique.
 
 ### Exact Witness Chain for $M_{22}$
 
@@ -36,7 +36,7 @@ For target height $H = 22$ and upper bound $B = 866{,}284{,}735{,}109{,}723$, de
 | `engine_a.cpp` | `13,600,000,000` | Standard 4-bit nibble | 64-bit Montgomery + Sinclair 7-base MR | Recursive DFS, forward chunks | `5,214,354,986` | `434.463 s` | `M_1..M_22` exact, unique `HIT_H` |
 | `engine_b.cpp` | `14,200,000,000` | Inverted 4-bit nibble | IEEE-754 Barrett-50 + 12-prime MR | Iterative stack DFS, reverse chunks | `5,107,373,463` | `832.784 s` | **Bit-for-bit identical** |
 
-Both engines reproduce every value $M_1, \dots, M_{21}$ of OEIS A096547 / `backlands420` (`rgj598`) and uniquely output `866284735109723` at $h = 22$.
+Both engines reproduce every value $M_1, \dots, M_{21}$ verified by `backlands420` (`rgj598`) (matching $a(0), \dots, a(20)$ of the related sequence OEIS [A082449](https://oeis.org/A082449)) and uniquely output `866284735109723` at $h = 22$ (matching $a(21)$ of OEIS [A082449](https://oeis.org/A082449) and proving exact minimality among all prime chains).
 
 ## Quick Verification (< 1 s, Python stdlib only)
 
@@ -59,6 +59,6 @@ diff <(grep -E "^(MIN|HIT_H)" a.out) <(grep -E "^(MIN|HIT_H)" b.out)
 
 ## Credits & References
 
-- **OEIS [A096547](https://oeis.org/A096547)**: Least prime ending a prime chain of length $n$.
-- **backlands420** (EPAD `rgj598`): Verified exact values $M_1, \dots, M_{21}$.
+- **OEIS [A082449](https://oeis.org/A082449)**: Related sequence giving the smallest prime requiring at least $n$ steps to reach $2$ when iterating the largest prime factor of $p - 1$; already listed $a(21) = 866{,}284{,}735{,}109{,}723$ (added by **Nicolas Kudeba**, 18 October 2026). This repository proves exact minimality among **all** prime chains (allowing any prime factor of $p_{i+1} - 1$, not only the largest).
+- **backlands420** (EPAD `rgj598`): Verified exact values $M_1, \dots, M_{21}$ among all prime chains.
 - **David Balsa** (EPAD `waifuq`): Upper-bound witness chains including $M_{22} \le 866{,}284{,}735{,}109{,}723$.

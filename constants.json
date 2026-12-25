@@ -1,6 +1,7 @@
 {
   "problem": 695,
-  "oeis": "A096547",
+  "related_oeis": "A082449",
+  "related_oeis_note": "OEIS A082449 iterates the largest prime factor of p - 1 and already listed a(21) = 866284735109723 (added by Nicolas Kudeba, 18 October 2026); this repository proves exact minimality among all prime chains (allowing any prime factor of p_{i+1} - 1).",
   "H": 22,
   "M_exact": [
     2,

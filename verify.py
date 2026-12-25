@@ -97,7 +97,7 @@ def run_check(data: dict) -> None:
     if len(m_vals) != 22 or len(chains) != 22:
         raise AssertionError("VIOLATION: expected 22 exact values and witness chains")
 
-    # 1. Exact baseline check against OEIS A096547 / backlands420 (M_1..M_21) and David Balsa (M_22)
+    # 1. Exact baseline check against backlands420 (M_1..M_21), related OEIS A082449 a(0)..a(21) (a(21) added by Nicolas Kudeba, 18 Oct 2026), and David Balsa (M_22 upper bound)
     baseline_21 = [
         2, 3, 7, 23, 47, 283, 719, 1439, 2879, 34549, 138197,
         1266767, 14619833, 36449279, 377982107, 1432349099,
